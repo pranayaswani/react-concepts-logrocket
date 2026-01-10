@@ -1,23 +1,23 @@
-import logo from './logo.svg';
+
+import { useState } from 'react';
 import './App.css';
+import Age from './components/Age';
+import Instructions from './components/Instructions';
 
 function App() {
+  const [age, setAge] = useState(99);
+  const handleClick = () => setAge(age + 1);
+  const someValue = {value: "someValue"};
+
+  const doSomething = () =>{
+     return someValue
+  }
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+       <h1>Log Rocket</h1>
+       <Age age={age} handleClick={handleClick}/>
+       <Instructions doSomething={doSomething}/> 
     </div>
   );
 }
