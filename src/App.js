@@ -1,23 +1,34 @@
-import logo from './logo.svg';
+
 import './App.css';
+import { useState } from 'react';
+import MyComponent from './components/MyComponent';
+
 
 function App() {
+
+  const [user , setUser] = useState({name:"Pranay"})
+
+  // function changeUserName() {
+  //   user.name = "Guddu";
+  //   setUser(user);
+  // }
+
+  // function changeUserName() {
+  //   setUser({
+  //     ...user,
+  //     name:"Guddu"
+  //   })
+  // }
+
+  function changeUserName() {
+     setUser({...user});
+  }
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+        <h1>Hello Log Rocket</h1>
+        <MyComponent user={user}/>
+        <button onClick={changeUserName}>Change user name</button>
+
     </div>
   );
 }
